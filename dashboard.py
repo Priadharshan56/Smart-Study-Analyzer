@@ -107,4 +107,31 @@ if st.button("Predict My Performance"):
 
 st.divider()
 
+
+# Smart Study Habit Score
+
+st.divider()
+
+st.subheader("🎯 Smart Study Habit Score")
+
+if st.button("Calculate My Study Score"):
+
+    study_score = min((hours / 6) * 50, 50)
+    attendance_score = (attendance / 100) * 50
+
+    total_score = round(study_score + attendance_score)
+
+    st.metric("Your Study Habit Score", str(total_score) + " / 100")
+
+    if total_score >= 80:
+        st.success("Excellent study habits! Keep it up.")
+
+    elif total_score >= 50:
+        st.info("Good progress! Try to improve your routine.")
+
+    else:
+        st.warning("You need a better study schedule.")
+
+    st.progress(total_score / 100)
+
 st.caption("Smart Study Pattern Analyzer | AI & DS Student Project")

@@ -134,4 +134,33 @@ if st.button("Calculate My Study Score"):
 
     st.progress(total_score / 100)
 
+
+# Personalized Study Recommendations
+
+st.divider()
+
+st.subheader("📚 Personalized Study Recommendations")
+
+if st.button("Generate My Study Plan"):
+
+    st.write("### Your Recommendations")
+
+    if hours < 3:
+        st.warning("Increase your daily study time to at least 3 hours.")
+    else:
+        st.success("Your study time is good. Keep practising.")
+
+    if attendance < 75:
+        st.warning("Improve your attendance to at least 75%.")
+    else:
+        st.success("Your attendance is good.")
+
+    st.write("### Suggested Daily Routine")
+
+    st.write("🌅 Morning: Revise previous topics - 1 hour")
+    st.write("📖 Afternoon: Learn new topics - 1 hour")
+    st.write("🌙 Evening: Practise questions - 1 hour")
+
+    st.info("Take short breaks between study sessions!")
+
 st.caption("Smart Study Pattern Analyzer | AI & DS Student Project")
